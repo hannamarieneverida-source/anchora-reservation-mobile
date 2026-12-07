@@ -8,7 +8,7 @@
     <title>Anchora Resort | Relax and Enjoy</title>
 
     <!-- PWA -->
-    <link rel="manifest" href="{{ asset('manifest.json') }}">
+   <link rel="manifest" href="{{ asset('manifest.json') }}">
     <meta name="theme-color" content="#164b40">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
