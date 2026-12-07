@@ -8,13 +8,13 @@
     <title>Anchora Resort | Relax and Enjoy</title>
 
     <!-- PWA -->
-   <link rel="manifest" href="{{ asset('manifest.json') }}">
-    <meta name="theme-color" content="#164b40">
+    <link rel="manifest" href="{{ asset('manifest.json') }}">
+    <meta name="theme-color" content="#123c35">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Anchora Resort">
 
-    <!-- Bootstrap -->
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Bootstrap Icons -->
@@ -30,23 +30,28 @@
 
         html, body {
             width: 100%;
-            height: 100%;
+            min-height: 100%;
             margin: 0;
-            overflow: hidden;
+        }
+
+        html {
+            overflow-x: hidden;
         }
 
         body {
             font-family: 'Poppins', sans-serif;
             color: #263b35;
+            overflow-x: hidden;
         }
 
         /* NAVIGATION */
         .navbar {
-            height: 76px;
+            position: relative;
+            min-height: 76px;
             background: white;
             padding: 0 7%;
             box-shadow: 0 3px 15px rgba(0,0,0,.07);
-            z-index: 1000;
+            z-index: 1030;
         }
 
         .navbar-brand {
@@ -81,18 +86,40 @@
             color: #198754;
         }
 
-        /* BOOK BUTTON */
+        /* MOBILE MENU BUTTON */
+        .navbar-toggler {
+            position: relative;
+            z-index: 1040;
+            border: 1px solid #164b40;
+            padding: 8px 10px;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 3px rgba(22,75,64,.2);
+        }
+
+        /* NAVIGATION BUTTONS */
+        .btn-book,
+        .btn-admin,
+        .btn-download {
+            display: inline-block;
+            border-radius: 30px;
+            padding: 11px 20px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            text-decoration: none;
+            transition: .2s;
+            touch-action: manipulation;
+        }
+
         .btn-book {
             background: #164b40;
             color: white;
-            border-radius: 30px;
-            padding: 11px 23px;
-            font-size: 12px;
-            font-weight: 700;
-            text-decoration: none;
             border: 1px solid #164b40;
-            transition: .2s;
-            white-space: nowrap;
         }
 
         .btn-book:hover {
@@ -100,17 +127,9 @@
             color: white;
         }
 
-        /* ADMIN BUTTON */
         .btn-admin {
             color: #164b40;
             border: 1px solid #164b40;
-            border-radius: 30px;
-            padding: 10px 20px;
-            font-size: 12px;
-            font-weight: 700;
-            text-decoration: none;
-            white-space: nowrap;
-            transition: .2s;
         }
 
         .btn-admin:hover {
@@ -118,30 +137,23 @@
             color: white;
         }
 
-        /* DOWNLOAD APP BUTTON */
         .btn-download {
             background: #164b40;
             color: white;
             border: 1px solid #164b40;
-            border-radius: 30px;
-            padding: 11px 20px;
-            font-size: 12px;
-            font-weight: 700;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: .2s;
         }
 
         .btn-download:hover {
             background: #103b33;
-            border-color: #103b33;
             color: white;
         }
 
         /* FULL SCREEN HERO */
         .hero {
-            height: calc(100vh - 76px);
-            height: calc(100dvh - 76px);
+            position: relative;
+            z-index: 1;
+            min-height: calc(100vh - 76px);
+            min-height: calc(100dvh - 76px);
             width: 100%;
 
             background:
@@ -158,10 +170,11 @@
             text-align: center;
             color: white;
             padding: 25px;
-            overflow: hidden;
         }
 
         .hero-content {
+            position: relative;
+            z-index: 1;
             width: 100%;
             max-width: 850px;
             animation: fadeIn 1s ease;
@@ -206,12 +219,12 @@
             font-weight: 800;
             letter-spacing: .5px;
             transition: .25s;
+            touch-action: manipulation;
         }
 
         .hero-btn:hover {
             background: #e7f2eb;
             color: #103b33;
-            transform: translateY(-3px);
         }
 
         .hero-secondary {
@@ -225,6 +238,7 @@
             font-weight: 700;
             margin-left: 10px;
             transition: .2s;
+            touch-action: manipulation;
         }
 
         .hero-secondary:hover {
@@ -258,14 +272,16 @@
 
             .navbar-collapse {
                 position: absolute;
-                top: 76px;
+                top: 100%;
                 left: 0;
                 right: 0;
+                width: 100%;
                 background: white;
                 padding: 18px 6% 22px;
                 box-shadow: 0 8px 15px rgba(0,0,0,.08);
                 max-height: calc(100dvh - 76px);
                 overflow-y: auto;
+                z-index: 1035;
             }
 
             .navbar-nav {
@@ -280,14 +296,17 @@
             .nav-buttons {
                 display: flex;
                 flex-wrap: wrap;
+                align-items: flex-start !important;
                 gap: 10px;
                 margin-top: 12px;
+                margin-left: 0 !important;
             }
         }
 
+        /* SMALL MOBILE SCREENS */
         @media (max-width: 576px) {
             .navbar {
-                height: 68px;
+                min-height: 68px;
             }
 
             .navbar-brand {
@@ -300,12 +319,12 @@
             }
 
             .navbar-collapse {
-                top: 68px;
+                max-height: calc(100dvh - 68px);
             }
 
             .hero {
-                height: calc(100vh - 68px);
-                height: calc(100dvh - 68px);
+                min-height: calc(100vh - 68px);
+                min-height: calc(100dvh - 68px);
                 padding: 18px;
             }
 
@@ -331,6 +350,11 @@
                 padding: 13px 15px;
             }
 
+            .hero-secondary {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
             .hero-location {
                 margin-top: 22px;
                 font-size: 10px;
@@ -345,7 +369,6 @@
 <nav class="navbar navbar-expand-lg sticky-top">
     <div class="container-fluid">
 
-        <!-- ANCHORA LOGO -->
         <a class="navbar-brand text-decoration-none"
            href="{{ route('customer.home') }}">
 
@@ -396,7 +419,6 @@
 
             </ul>
 
-            <!-- NAVIGATION BUTTONS -->
             <div class="nav-buttons d-flex align-items-center gap-2 ms-lg-3">
 
                 <button id="installApp" class="btn-download" type="button">
@@ -412,12 +434,11 @@
                 </a>
 
             </div>
-
         </div>
     </div>
 </nav>
 
-<!-- FULL SCREEN HERO -->
+<!-- HERO -->
 <section class="hero">
     <div class="hero-content">
 
@@ -453,34 +474,42 @@
     </div>
 </section>
 
+<!-- BOOTSTRAP JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-<!-- DOWNLOAD / INSTALL APP -->
 <script>
+    // Close mobile menu after selecting a navigation link
+    document.querySelectorAll('#mainNavbar .nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            const menu = document.getElementById('mainNavbar');
+
+            if (window.innerWidth < 992 && menu.classList.contains('show')) {
+                bootstrap.Collapse.getOrCreateInstance(menu).hide();
+            }
+        });
+    });
+
+    // PWA INSTALLATION
     let deferredPrompt = null;
 
     const installButton = document.getElementById('installApp');
 
-    // Detect if the app is already installed
     function isAppInstalled() {
         return window.matchMedia('(display-mode: standalone)').matches ||
                window.navigator.standalone === true;
     }
 
-    // Hide the button if already installed
     if (isAppInstalled()) {
         installButton.style.display = 'none';
     }
 
-    // Capture Chrome's native installation event
-    window.addEventListener('beforeinstallprompt', (event) => {
+    window.addEventListener('beforeinstallprompt', event => {
         event.preventDefault();
         deferredPrompt = event;
         installButton.style.display = 'inline-block';
     });
 
-    // Download App button
     installButton.addEventListener('click', async () => {
-
         if (isAppInstalled()) {
             installButton.style.display = 'none';
             return;
@@ -490,30 +519,34 @@
             alert(
                 'To install Anchora Resort:\n\n' +
                 '1. Open this website in Google Chrome.\n' +
-                '2. Tap the three dots (⋮).\n' +
+                '2. Tap the three dots (⋮) at the top-right.\n' +
                 '3. Select Install app or Add to Home screen.'
             );
             return;
         }
 
-        deferredPrompt.prompt();
+        try {
+            await deferredPrompt.prompt();
 
-        const result = await deferredPrompt.userChoice;
+            const result = await deferredPrompt.userChoice;
 
-        if (result.outcome === 'accepted') {
-            installButton.style.display = 'none';
+            if (result.outcome === 'accepted') {
+                installButton.style.display = 'none';
+            }
+
+            deferredPrompt = null;
+        } catch (error) {
+            console.error('Installation error:', error);
+            alert('Unable to open the installation prompt. Please try Chrome menu > Install app.');
         }
-
-        deferredPrompt = null;
     });
 
-    // Detect successful installation
     window.addEventListener('appinstalled', () => {
         installButton.style.display = 'none';
         deferredPrompt = null;
     });
 
-    // Register service worker
+    // SERVICE WORKER
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
             navigator.serviceWorker.register('/sw.js')
