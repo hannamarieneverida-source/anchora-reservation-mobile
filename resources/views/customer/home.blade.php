@@ -118,22 +118,23 @@
             color: white;
         }
 
-        /* INSTALL BUTTON */
-        .btn-install {
-            background: #e9f2ee;
-            color: #164b40;
+        /* DOWNLOAD APP BUTTON */
+        .btn-download {
+            background: #164b40;
+            color: white;
             border: 1px solid #164b40;
             border-radius: 30px;
-            padding: 10px 18px;
+            padding: 11px 20px;
             font-size: 12px;
             font-weight: 700;
             white-space: nowrap;
-            transition: .2s;
             cursor: pointer;
+            transition: .2s;
         }
 
-        .btn-install:hover {
-            background: #164b40;
+        .btn-download:hover {
+            background: #103b33;
+            border-color: #103b33;
             color: white;
         }
 
@@ -344,7 +345,7 @@
 <nav class="navbar navbar-expand-lg sticky-top">
     <div class="container-fluid">
 
-        <!-- LOGO -->
+        <!-- ANCHORA LOGO -->
         <a class="navbar-brand text-decoration-none"
            href="{{ route('customer.home') }}">
 
@@ -398,8 +399,8 @@
             <!-- NAVIGATION BUTTONS -->
             <div class="nav-buttons d-flex align-items-center gap-2 ms-lg-3">
 
-                <button id="installApp" class="btn-install" type="button">
-                    <i class="bi bi-download"></i> Install App
+                <button id="installApp" class="btn-download" type="button">
+                    <i class="bi bi-download"></i> Download App
                 </button>
 
                 <a href="{{ route('customer.booking') }}" class="btn-book">
@@ -455,7 +456,7 @@
 <!-- BOOTSTRAP -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-<!-- INSTALL APP -->
+<!-- DOWNLOAD / INSTALL APP -->
 <script>
     let deferredPrompt = null;
 
@@ -464,7 +465,6 @@
     window.addEventListener('beforeinstallprompt', (event) => {
         event.preventDefault();
         deferredPrompt = event;
-        installButton.style.display = 'inline-block';
     });
 
     installButton.addEventListener('click', async () => {
@@ -484,9 +484,9 @@
         } else {
 
             alert(
-                'To install Anchora Resort:\n\n' +
-                '1. Open Google Chrome.\n' +
-                '2. Tap the three dots (⋮).\n' +
+                'To download and install Anchora Resort:\n\n' +
+                '1. Open this website using Google Chrome.\n' +
+                '2. Tap the three dots (⋮) in Chrome.\n' +
                 '3. Select Install app or Add to Home screen.'
             );
 
