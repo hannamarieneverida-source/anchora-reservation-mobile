@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -11,6 +10,10 @@ return new class extends Migration
     {
         Schema::create('announcements', function (Blueprint $table) {
             $table->id();
+            $table->string('title')->default('Untitled Announcement');
+            $table->longText('content')->nullable();
+            $table->enum('status', ['draft', 'published'])->default('published');
+            $table->boolean('is_pinned')->default(false);
             $table->timestamps();
         });
     }
