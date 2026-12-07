@@ -7,8 +7,20 @@
 
     <title>Anchora Resort | Relax and Enjoy</title>
 
+    <!-- PWA -->
+    <link rel="manifest" href="{{ asset('manifest.json') }}">
+    <meta name="theme-color" content="#164b40">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Anchora Resort">
+
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
@@ -64,6 +76,7 @@
             color: #198754;
         }
 
+        /* BOOK BUTTON */
         .btn-book {
             background: #164b40;
             color: white;
@@ -82,6 +95,7 @@
             color: white;
         }
 
+        /* ADMIN BUTTON */
         .btn-admin {
             color: #164b40;
             border: 1px solid #164b40;
@@ -95,6 +109,25 @@
         }
 
         .btn-admin:hover {
+            background: #164b40;
+            color: white;
+        }
+
+        /* INSTALL BUTTON */
+        .btn-install {
+            background: #e9f2ee;
+            color: #164b40;
+            border: 1px solid #164b40;
+            border-radius: 30px;
+            padding: 10px 18px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: .2s;
+            cursor: pointer;
+        }
+
+        .btn-install:hover {
             background: #164b40;
             color: white;
         }
@@ -334,8 +367,7 @@
             <ul class="navbar-nav ms-auto align-items-lg-center">
 
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="{{ route('customer.home') }}">
+                    <a class="nav-link" href="{{ route('customer.home') }}">
                         Home
                     </a>
                 </li>
@@ -359,8 +391,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="{{ route('customer.announcements') }}">
+                    <a class="nav-link" href="{{ route('customer.announcements') }}">
                         Announcements
                     </a>
                 </li>
@@ -375,13 +406,15 @@
 
             <div class="nav-buttons d-flex align-items-center gap-2 ms-lg-3">
 
-                <a href="{{ route('customer.booking') }}"
-                   class="btn-book">
+                <button id="installApp" class="btn-install" type="button">
+                    <i class="bi bi-download"></i> Install App
+                </button>
+
+                <a href="{{ route('customer.booking') }}" class="btn-book">
                     Book Now
                 </a>
 
-                <a href="{{ route('reservations.index') }}"
-                   class="btn-admin">
+                <a href="{{ route('reservations.index') }}" class="btn-admin">
                     Admin
                 </a>
 
@@ -415,8 +448,7 @@
 
         <div>
 
-            <a href="{{ route('customer.booking') }}"
-               class="hero-btn">
+            <a href="{{ route('customer.booking') }}" class="hero-btn">
                 RESERVE YOUR COTTAGE
             </a>
 
@@ -434,7 +466,61 @@
 
 </section>
 
+<!-- BOOTSTRAP -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- INSTALL APP -->
+<script>
+    let deferredPrompt = null;
+
+    const installButton = document.getElementById('installApp');
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+        event.preventDefault();
+        deferredPrompt = event;
+        installButton.style.display = 'inline-block';
+    });
+
+    installButton.addEventListener('click', async () => {
+
+        if (deferredPrompt) {
+
+            deferredPrompt.prompt();
+
+            const result = await deferredPrompt.userChoice;
+
+            if (result.outcome === 'accepted') {
+                installButton.style.display = 'none';
+            }
+
+            deferredPrompt = null;
+
+        } else {
+
+            alert(
+                'To install Anchora Resort:\n\n' +
+                '1. Open Google Chrome.\n' +
+                '2. Tap the three dots (⋮).\n' +
+                '3. Select Install app or Add to Home screen.'
+            );
+
+        }
+    });
+
+    window.addEventListener('appinstalled', () => {
+        installButton.style.display = 'none';
+    });
+
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js')
+                .catch(error => {
+                    console.error('Service Worker registration failed:', error);
+                });
+        });
+    }
+</script>
 
 </body>
 </html>
