@@ -56,6 +56,11 @@
             color: #164b40;
             font-weight: 800;
             font-size: 18px;
+            white-space: nowrap;
+        }
+
+        .navbar-brand:hover {
+            color: #164b40;
         }
 
         .navbar-brand img {
@@ -337,9 +342,9 @@
 
 <!-- NAVIGATION -->
 <nav class="navbar navbar-expand-lg sticky-top">
-
     <div class="container-fluid">
 
+        <!-- LOGO -->
         <a class="navbar-brand text-decoration-none"
            href="{{ route('customer.home') }}">
 
@@ -347,7 +352,6 @@
                  alt="Anchora Resort Logo">
 
             <span>ANCHORA RESORT</span>
-
         </a>
 
         <button class="navbar-toggler"
@@ -359,7 +363,6 @@
                 aria-label="Toggle navigation">
 
             <span class="navbar-toggler-icon"></span>
-
         </button>
 
         <div class="collapse navbar-collapse" id="mainNavbar">
@@ -367,43 +370,32 @@
             <ul class="navbar-nav ms-auto align-items-lg-center">
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('customer.home') }}">
-                        Home
-                    </a>
+                    <a class="nav-link" href="{{ route('customer.home') }}">Home</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="/about">
-                        About Us
-                    </a>
+                    <a class="nav-link" href="/about">About Us</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="/cottages">
-                        Cottages
-                    </a>
+                    <a class="nav-link" href="/cottages">Cottages</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="/entrance-fees">
-                        Entrance Fees
-                    </a>
+                    <a class="nav-link" href="/entrance-fees">Entrance Fees</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('customer.announcements') }}">
-                        Announcements
-                    </a>
+                    <a class="nav-link" href="{{ route('customer.announcements') }}">Announcements</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="/contact">
-                        Contact
-                    </a>
+                    <a class="nav-link" href="/contact">Contact</a>
                 </li>
 
             </ul>
 
+            <!-- NAVIGATION BUTTONS -->
             <div class="nav-buttons d-flex align-items-center gap-2 ms-lg-3">
 
                 <button id="installApp" class="btn-install" type="button">
@@ -421,14 +413,11 @@
             </div>
 
         </div>
-
     </div>
-
 </nav>
 
 <!-- FULL SCREEN HERO -->
 <section class="hero">
-
     <div class="hero-content">
 
         <span class="hero-label">
@@ -447,7 +436,6 @@
         </p>
 
         <div>
-
             <a href="{{ route('customer.booking') }}" class="hero-btn">
                 RESERVE YOUR COTTAGE
             </a>
@@ -455,15 +443,13 @@
             <a href="/about" class="hero-secondary">
                 DISCOVER OUR RESORT
             </a>
-
         </div>
 
         <div class="hero-location">
-            📍 Sitio Sucok, Brgy. Santa Maria, Agoo, La Union
+            📍 Sitio Sucoc, Brgy. Santa Maria, Agoo, La Union
         </div>
 
     </div>
-
 </section>
 
 <!-- BOOTSTRAP -->
