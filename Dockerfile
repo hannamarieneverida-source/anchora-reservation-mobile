@@ -8,6 +8,12 @@ RUN npm run build
 
 # Laravel application
 FROM php:8.3-cli
+RUN mkdir -p bootstrap/cache \
+    storage/framework/cache \
+    storage/framework/sessions \
+    storage/framework/views \
+    storage/logs \
+    && chmod -R 775 bootstrap/cache storage
 RUN apt-get update && apt-get install -y unzip libsqlite3-dev libonig-dev \
     && docker-php-ext-install pdo_sqlite mbstring bcmath \
     && rm -rf /var/lib/apt/lists/*
