@@ -453,8 +453,6 @@
     </div>
 </section>
 
-<!-- BOOTSTRAP -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <!-- DOWNLOAD / INSTALL APP -->
 <script>
@@ -462,20 +460,38 @@
 
     const installButton = document.getElementById('installApp');
 
+    // Detect if the app is already installed
+    function isAppInstalled() {
+        return window.matchMedia('(display-mode: standalone)').matches ||
+               window.navigator.standalone === true;
+    }
+
+    // Hide the button if already installed
+    if (isAppInstalled()) {
+        installButton.style.display = 'none';
+    }
+
     // Capture Chrome's native installation event
     window.addEventListener('beforeinstallprompt', (event) => {
         event.preventDefault();
         deferredPrompt = event;
+        installButton.style.display = 'inline-block';
     });
 
-    // Open Chrome's native installation popup
+    // Download App button
     installButton.addEventListener('click', async () => {
+
+        if (isAppInstalled()) {
+            installButton.style.display = 'none';
+            return;
+        }
 
         if (!deferredPrompt) {
             alert(
-                'Installation is not available yet.\n\n' +
-                'Please open this website using Google Chrome ' +
-                'and check the browser menu for Install App.'
+                'To install Anchora Resort:\n\n' +
+                '1. Open this website in Google Chrome.\n' +
+                '2. Tap the three dots (⋮).\n' +
+                '3. Select Install app or Add to Home screen.'
             );
             return;
         }
@@ -491,21 +507,17 @@
         deferredPrompt = null;
     });
 
-    // Hide button after installation
+    // Detect successful installation
     window.addEventListener('appinstalled', () => {
         installButton.style.display = 'none';
+        deferredPrompt = null;
     });
 
-    // Register Service Worker
+    // Register service worker
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
             navigator.serviceWorker.register('/sw.js')
-                .catch(error => {
-                    console.error(
-                        'Service Worker registration failed:',
-                        error
-                    );
-                });
+                .catch(error => console.error('Service Worker error:', error));
         });
     }
 </script>
