@@ -462,37 +462,36 @@
 
     const installButton = document.getElementById('installApp');
 
+    // Capture Chrome's native installation event
     window.addEventListener('beforeinstallprompt', (event) => {
         event.preventDefault();
         deferredPrompt = event;
     });
 
+    // Open Chrome's native installation popup
     installButton.addEventListener('click', async () => {
 
-        if (deferredPrompt) {
-
-            deferredPrompt.prompt();
-
-            const result = await deferredPrompt.userChoice;
-
-            if (result.outcome === 'accepted') {
-                installButton.style.display = 'none';
-            }
-
-            deferredPrompt = null;
-
-        } else {
-
+        if (!deferredPrompt) {
             alert(
-                'To download and install Anchora Resort:\n\n' +
-                '1. Open this website using Google Chrome.\n' +
-                '2. Tap the three dots (⋮) in Chrome.\n' +
-                '3. Select Install app or Add to Home screen.'
+                'Installation is not available yet.\n\n' +
+                'Please open this website using Google Chrome ' +
+                'and check the browser menu for Install App.'
             );
-
+            return;
         }
+
+        deferredPrompt.prompt();
+
+        const result = await deferredPrompt.userChoice;
+
+        if (result.outcome === 'accepted') {
+            installButton.style.display = 'none';
+        }
+
+        deferredPrompt = null;
     });
 
+    // Hide button after installation
     window.addEventListener('appinstalled', () => {
         installButton.style.display = 'none';
     });
@@ -502,7 +501,10 @@
         window.addEventListener('load', () => {
             navigator.serviceWorker.register('/sw.js')
                 .catch(error => {
-                    console.error('Service Worker registration failed:', error);
+                    console.error(
+                        'Service Worker registration failed:',
+                        error
+                    );
                 });
         });
     }
